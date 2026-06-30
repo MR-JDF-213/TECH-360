@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech 360 Services (Pvt.) Ltd.</title>
+  <meta name="description" content="Tech 360 Services — Pakistan chapter of Tech 360 USA. Delivering innovative IT, Telecom and Media solutions globally." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230EA5E9'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='14' font-weight='800' font-family='Inter'>T3</text></svg>" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-base:     #050A14;
+      --bg-surface:  #0A1120;
+      --bg-card:     #0D1628;
+      --bg-card2:    #111E33;
+      --border:      rgba(14, 165, 233, 0.15);
+      --border-dim:  rgba(255,255,255,0.06);
+      --blue:        #0EA5E9;
+      --blue-light:  #38BDF8;
+      --blue-dim:    rgba(14,165,233,0.12);
+      --blue-glow:   rgba(14,165,233,0.25);
+      --text:        #F0F8FF;
+      --text-muted:  #8BA3BE;
+      --text-dim:    #4D6A8A;
+      --radius:      12px;
+      --radius-lg:   20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--blue-dim); border-radius: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(5,10,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-dim);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon svg {
+      width: 20px; height: 20px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-logo-text {
+      font-weight: 700; font-size: 17px;
+      color: var(--text);
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--blue);
+      color: #fff !important;
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      transition: background 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover {
+      background: var(--blue-light) !important;
+      box-shadow: 0 0 20px var(--blue-glow) !important;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 20px 5%;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(14,165,233,0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 90% 10%, rgba(56,189,248,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .hero-title {
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    .hero-title .accent { color: var(--blue); }
+    .hero-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 40px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--blue-light);
+      box-shadow: 0 0 30px var(--blue-glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid var(--border-dim);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover {
+      border-color: var(--blue);
+      background: var(--blue-dim);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-dim);
+      flex-wrap: wrap;
+    }
+    .hero-stat-val {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-title .accent { color: var(--blue); }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 620px;
+    }
+    .section-header { margin-bottom: 60px; }
+    .section-header.centered {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .section-header.centered .section-desc { text-align: center; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg-surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    }
+    .about-glow {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .about-founded {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .about-card-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .about-card-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .about-badge {
+      background: var(--blue-dim);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-light);
+    }
+    .about-mini-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .mini-card {
+      background: var(--bg-card2);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .mini-card-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+    }
+    .mini-card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg-base); }
+    .services-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card-img {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.5s, transform 0.3s;
+    }
+    .service-card-img:hover {
+      border-color: rgba(14,165,233,0.5);
+    }
+    .svc-img-wrap {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    .svc-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+      transition: background 0.5s;
+    }
+    .service-card-img:hover .svc-img-overlay {
+      background: rgba(0,0,0,0.2);
+    }
+    .svc-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s;
+    }
+    .service-card-img:hover .svc-img {
+      transform: scale(1.05);
+    }
+    .svc-body {
+      padding: 32px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(to top, var(--bg-card) 80%, transparent);
+      padding-top: 48px;
+    }
+    .svc-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--blue-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue);
+      margin-bottom: 22px;
+    }
+    .svc-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .svc-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    @media (max-width: 900px) {
+      .services-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ── MISSION / VISION ── */
+    #mission { background: var(--bg-surface); }
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .mv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .mv-card:hover { border-color: var(--border); }
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-light), transparent);
+    }
+    .mv-card-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .mv-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .mv-card-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .mv-card-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ── WHY US ── */
+    #whyus { background: var(--bg-base); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .why-card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .why-icon {
+      width: 46px; height: 46px;
+      min-width: 46px;
+      background: var(--blue-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .why-content-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+    .why-content-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── GLOBAL ── */
+    #global { background: var(--bg-surface); }
+    .global-map-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-lg);
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .global-map-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(14,165,233,0.06) 0%, transparent 70%);
+    }
+    .global-world-text {
+      font-size: 80px;
+      font-weight: 900;
+      letter-spacing: -4px;
+      color: rgba(14,165,233,0.08);
+      line-height: 1;
+      position: absolute;
+      bottom: 10px; left: 0; right: 0;
+      user-select: none;
+    }
+    .regions {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .region {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .region-dot-wrap {
+      position: relative;
+    }
+    .region-dot {
+      width: 16px; height: 16px;
+      background: var(--blue);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .region-dot::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border: 1px solid var(--blue);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: ripple 2s infinite;
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .region-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .region-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .global-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .global-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    .global-card:hover { border-color: var(--border); }
+    .global-card-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
+    .global-card-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-base); }
+    .contact-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 70px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .contact-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--blue-light), transparent);
+    }
+    .contact-glow {
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 300px;
+      background: radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+      text-align: left;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.1);
+    }
+    .form-group select option { background: var(--bg-surface); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      margin-top: 8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-dim);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 14px;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--text-dim); }
+    .footer-bottom a { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+
+    /* ── ANIMATE-ON-SCROLL ── */
+    .aos {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .aos.aos-left {
+      transform: translateX(-30px);
+    }
+    .aos.aos-right {
+      transform: translateX(30px);
+    }
+    .aos.visible {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: var(--border-dim);
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .global-cards { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 44px 28px; }
+      .global-map-wrap { padding: 40px 20px; }
+    }
+    @media (max-width: 600px) {
+      .hero-title { font-size: 36px; letter-spacing: -1px; }
+      .hero-stats { gap: 28px; }
+      .global-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .regions { gap: 24px; }
+      section { padding: 70px 5%; }
+    }
+
+    /* ── SUCCESS MSG ── */
+    #success-msg {
+      display: none;
+      background: rgba(14,165,233,0.1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--blue-light);
+      font-weight: 600;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar" data-testid="navbar">
+  <a href="#hero" class="nav-logo" data-testid="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">TECH 360</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-testid="nav-about">About</a></li>
+    <li><a href="#services" data-testid="nav-services">Services</a></li>
+    <li><a href="#mission" data-testid="nav-mission">Mission</a></li>
+    <li><a href="#whyus" data-testid="nav-whyus">Why Us</a></li>
+    <li><a href="#global" data-testid="nav-global">Global</a></li>
+    <li><a href="#contact" class="nav-cta" data-testid="nav-contact">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" data-testid="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" data-testid="mobile-about">About</a>
+  <a href="#services" data-testid="mobile-services">Services</a>
+  <a href="#mission" data-testid="mobile-mission">Mission</a>
+  <a href="#whyus" data-testid="mobile-whyus">Why Us</a>
+  <a href="#global" data-testid="mobile-global">Global Presence</a>
+  <a href="#contact" data-testid="mobile-contact">Contact Us</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Global Technology Services
+    </div>
+    <h1 class="hero-title">
+      Precision<br>Engineering.<br>
+      <span class="accent">Global Scale.</span>
+    </h1>
+    <p class="hero-desc">
+      Tech 360 Services delivers cutting-edge IT, Telecom &amp; Media solutions across
+      North America and Pakistan — trusted by enterprises and startups worldwide.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary" data-testid="hero-services-btn">
+        Explore Services &#8594;
+      </a>
+      <a href="#contact" class="btn-outline" data-testid="hero-contact-btn">
+        Get in Touch
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat" data-testid="stat-founded">
+        <div class="hero-stat-val">2024</div>
+        <div class="hero-stat-label">Founded in Pakistan</div>
+      </div>
+      <div class="hero-stat" data-testid="stat-countries">
+        <div class="hero-stat-val">3+</div>
+        <div class="hero-stat-label">Countries Served</div>
+      </div>
+      <div class="hero-stat" data-testid="stat-support">
+        <div class="hero-stat-val">24/7</div>
+        <div class="hero-stat-label">Technical Support</div>
+      </div>
+      <div class="hero-stat" data-testid="stat-industries">
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-label">Core Industries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual aos aos-left">
+      <div class="about-card-main">
+        <div class="about-glow"></div>
+        <div class="about-founded">Established October 7, 2024</div>
+        <h3 class="about-card-title">Pakistan Chapter of<br>Tech 360 USA, LLC</h3>
+        <p class="about-card-text">
+          Officially registered in Pakistan as the South Asian arm of Tech 360 USA, LLC — a
+          recognized leader in IT, Telecom &amp; Media solutions serving clients throughout the USA and
+          North America.
+        </p>
+        <div class="about-badges">
+          <span class="about-badge">IT Solutions</span>
+          <span class="about-badge">Telecom</span>
+          <span class="about-badge">Media</span>
+          <span class="about-badge">Connectivity</span>
+          <span class="about-badge">Cloud</span>
+        </div>
+        <div class="about-mini-cards">
+          <div class="mini-card" data-testid="mini-card-usa">
+            <div class="mini-card-val">USA</div>
+            <div class="mini-card-label">Headquarters</div>
+          </div>
+          <div class="mini-card" data-testid="mini-card-pk">
+            <div class="mini-card-val">PK</div>
+            <div class="mini-card-label">Pakistan Chapter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="aos aos-right">
+      <div class="section-header">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Trusted Partner for <span class="accent">Global Tech</span></h2>
+        <p class="section-desc">
+          Tech 360 Services (Pvt.) Ltd. bridges global technology expertise with local market
+          understanding. We bring the trust, innovation, and precision that clients across the United States
+          associate with Tech 360 USA directly to businesses in Pakistan.
+        </p>
+      </div>
+      <p class="section-desc" style="margin-top: 20px;">
+        Guided by a vision of technological excellence and driven by innovation, we have built a
+        reputation as a reliable partner for businesses of all sizes — delivering robust, future-ready
+        solutions aligned with evolving industry trends.
+      </p>
+      <p class="section-desc" style="margin-top: 16px;">
+        By leveraging advanced technologies and forward-thinking design principles, our clients navigate
+        the rapidly transforming digital landscape and achieve their strategic business objectives.
+      </p>
+      <a href="#services" class="btn-primary" style="margin-top: 32px; display: inline-flex;" data-testid="about-services-btn">
+        Our Services &#8594;
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-header centered aos">
+    <span class="section-label">Core Capabilities</span>
+    <h2 class="section-title">Comprehensive <span class="accent">Technology Solutions</span></h2>
+    <p class="section-desc">We engineer and deploy scalable architecture tailored to the exacting demands of modern enterprise operations.</p>
+  </div>
+  <div class="services-grid-3">
+    <div class="service-card-img aos" data-testid="service-it" style="transition-delay: 0.05s">
+      <div class="svc-img-wrap">
+        <div class="svc-img-overlay"></div>
+        <img src="it-solutions.png" alt="IT Solutions" class="svc-img" />
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3 class="svc-title">IT Solutions</h3>
+        <p class="svc-desc">Customized solution architecture, rapid deployments, and enterprise-grade infrastructure implementation built to scale with your business.</p>
+      </div>
+    </div>
+    <div class="service-card-img aos" data-testid="service-telecom" style="transition-delay: 0.1s">
+      <div class="svc-img-wrap">
+        <div class="svc-img-overlay"></div>
+        <img src="telecom.png" alt="Telecom Solutions" class="svc-img" />
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16.2 3.8a2.7 2.7 0 0 1 3.8 3.8L12 15.6l-4 1 1-4Z"/><path d="m15 5 3 3"/><circle cx="9" cy="21" r="1"/><circle cx="15" cy="21" r="1"/>
+          </svg>
+        </div>
+        <h3 class="svc-title">Telecom Solutions</h3>
+        <p class="svc-desc">Advanced communication technologies and network engineering offering exceptional balance of price and performance across global infrastructure.</p>
+      </div>
+    </div>
+    <div class="service-card-img aos" data-testid="service-media" style="transition-delay: 0.15s">
+      <div class="svc-img-wrap">
+        <div class="svc-img-overlay"></div>
+        <img src="media.png" alt="Media Solutions" class="svc-img" />
+      </div>
+      <div class="svc-body">
+        <div class="svc-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/>
+          </svg>
+        </div>
+        <h3 class="svc-title">Media Solutions</h3>
+        <p class="svc-desc">Innovative digital media delivery systems and content distribution networks for modern broadcasters operating at enterprise scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── MISSION / VISION ── -->
+<section id="mission" style="background: var(--bg-surface);">
+  <div class="section-header centered aos">
+    <span class="section-label">Our Direction</span>
+    <h2 class="section-title">Mission &amp; <span class="accent">Vision</span></h2>
+    <p class="section-desc">The principles that guide every decision we make and every solution we deliver.</p>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card aos" data-testid="card-mission" style="transition-delay: 0.05s">
+      <div class="mv-card-icon">&#127919;</div>
+      <div class="mv-card-label">Our Mission</div>
+      <h3 class="mv-card-title">Redefining Industry Standards</h3>
+      <p class="mv-card-text">
+        We strive to redefine industry standards and lead the global technology services sector by
+        providing innovative, customized IT, Telecom, and Media solutions with unparalleled technical support.
+        Our mission is to extend the confidence and trust clients associate with Tech 360 USA to our customers
+        in Pakistan.
+      </p>
+    </div>
+    <div class="mv-card aos" data-testid="card-vision" style="transition-delay: 0.1s">
+      <div class="mv-card-icon">&#128301;</div>
+      <div class="mv-card-label">Our Vision</div>
+      <h3 class="mv-card-title">Leading Global Technology</h3>
+      <p class="mv-card-text">
+        To be the technology partner of choice — recognized globally for delivering cutting-edge solutions,
+        ensuring rapid deployments, and maintaining the highest levels of quality. We envision a future where
+        businesses across the world trust Tech 360 to navigate the digital landscape with confidence.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── WHY US ── -->
+<section id="whyus">
+  <div class="section-header centered aos">
+    <span class="section-label">Why Tech 360</span>
+    <h2 class="section-title">Your <span class="accent">Strategic Advantage</span></h2>
+    <p class="section-desc">Choosing Tech 360 means partnering with a global leader committed to your success at every step.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card aos" data-testid="why-expertise" style="transition-delay: 0.05s">
+      <div class="why-icon">&#127942;</div>
+      <div>
+        <h4 class="why-content-title">Global Expertise</h4>
+        <p class="why-content-text">Years of industry experience across the globe ensure top-notch solutions tailored to your specific requirements with precision and care.</p>
+      </div>
+    </div>
+    <div class="why-card aos" data-testid="why-customer" style="transition-delay: 0.1s">
+      <div class="why-icon">&#128100;</div>
+      <div>
+        <h4 class="why-content-title">Customer-Centric</h4>
+        <p class="why-content-text">We take the time to deeply understand your unique requirements — meticulously analyzing specific needs before delivering tailored solutions.</p>
+      </div>
+    </div>
+    <div class="why-card aos" data-testid="why-pricing" style="transition-delay: 0.15s">
+      <div class="why-icon">&#128176;</div>
+      <div>
+        <h4 class="why-content-title">Competitive Pricing</h4>
+        <p class="why-content-text">Advanced communication technologies made accessible without breaking the bank. We meticulously balance price and performance for maximum value.</p>
+      </div>
+    </div>
+    <div class="why-card aos" data-testid="why-support" style="transition-delay: 0.2s">
+      <div class="why-icon">&#128222;</div>
+      <div>
+        <h4 class="why-content-title">24/7 Support</h4>
+        <p class="why-content-text">Round-the-clock technical support ensuring your operations run smoothly at all times — providing peace of mind and unwavering reliability.</p>
+      </div>
+    </div>
+    <div class="why-card aos" data-testid="why-quality" style="transition-delay: 0.25s">
+      <div class="why-icon">&#128269;</div>
+      <div>
+        <h4 class="why-content-title">Quality Without Compromise</h4>
+        <p class="why-content-text">Our technocrats are committed to the highest levels of quality — creating a distinctive edge that sets us apart and positions us as industry leaders.</p>
+      </div>
+    </div>
+    <div class="why-card aos" data-testid="why-innovation" style="transition-delay: 0.3s">
+      <div class="why-icon">&#128161;</div>
+      <div>
+        <h4 class="why-content-title">Driven by Innovation</h4>
+        <p class="why-content-text">Leveraging the latest technologies and forward-thinking design principles, we deliver future-ready solutions aligned with evolving industry trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── GLOBAL PRESENCE ── -->
+<section id="global" style="background: var(--bg-surface);">
+  <div class="section-header centered aos">
+    <span class="section-label">Global Presence</span>
+    <h2 class="section-title">Operating Across <span class="accent">3 Regions</span></h2>
+    <p class="section-desc">From the USA to North America and Pakistan, Tech 360 delivers consistent excellence wherever your business operates.</p>
+  </div>
+  <div class="global-map-wrap aos">
+    <div class="global-world-text">GLOBAL</div>
+    <div class="regions">
+      <div class="region" data-testid="region-usa">
+        <div class="region-dot-wrap"><div class="region-dot"></div></div>
+        <div class="region-name">United States</div>
+        <div class="region-sub">Headquarters — Tech 360 USA, LLC</div>
+      </div>
+      <div class="region" data-testid="region-na">
+        <div class="region-dot-wrap"><div class="region-dot" style="animation-delay:0.4s"></div></div>
+        <div class="region-name">North America</div>
+        <div class="region-sub">Canada &amp; broader NA markets</div>
+      </div>
+      <div class="region" data-testid="region-pk">
+        <div class="region-dot-wrap"><div class="region-dot" style="animation-delay:0.8s"></div></div>
+        <div class="region-name">Pakistan</div>
+        <div class="region-sub">Tech 360 Services (Pvt.) Ltd.</div>
+      </div>
+    </div>
+  </div>
+  <div class="global-cards">
+    <div class="global-card aos" data-testid="global-card-founded" style="transition-delay: 0.05s">
+      <div class="global-card-val">Oct 2024</div>
+      <div class="global-card-label">Pakistan Office Established</div>
+    </div>
+    <div class="global-card aos" data-testid="global-card-partner" style="transition-delay: 0.1s">
+      <div class="global-card-val">USA LLC</div>
+      <div class="global-card-label">Parent Company — Tech 360 USA</div>
+    </div>
+    <div class="global-card aos" data-testid="global-card-support" style="transition-delay: 0.15s">
+      <div class="global-card-val">24 / 7</div>
+      <div class="global-card-label">Around-the-Clock Support</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-wrap aos">
+    <div class="contact-glow"></div>
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title" style="font-size: clamp(26px,3.5vw,40px); margin-top: 8px;">
+      Ready to Transform Your <span class="accent">Technology?</span>
+    </h2>
+    <p class="section-desc" style="margin: 14px auto 0; text-align:center;">
+      Tell us about your requirements and we will design a solution that perfectly fits your needs.
+    </p>
+    <form class="contact-form" id="contact-form" data-testid="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="John Smith" data-testid="input-name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@company.com" data-testid="input-email" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" placeholder="Your Company" data-testid="input-company" />
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interest</label>
+          <select id="service" name="service" data-testid="select-service">
+            <option value="">Select a service...</option>
+            <option value="it">IT Solutions</option>
+            <option value="telecom">Telecom Solutions</option>
+            <option value="media">Media Solutions</option>
+            <option value="connectivity">Connectivity Solutions</option>
+            <option value="custom">Custom Architecture</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us about your project or requirements..." data-testid="input-message" required></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;" data-testid="btn-submit">
+          Send Message &#8594;
+        </button>
+      </div>
+      <div id="success-msg" data-testid="success-message">
+        Thank you! Your message has been received. We will get back to you shortly.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#hero" class="nav-logo" style="text-decoration:none; display:inline-flex;" data-testid="footer-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">TECH 360</span>
+      </a>
+      <p class="footer-brand-text">
+        Tech 360 Services (Pvt.) Ltd. — the Pakistan chapter of Tech 360 USA, LLC.
+        Delivering innovative IT, Telecom &amp; Media solutions with global standards of quality and reliability.
+      </p>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Company</h4>
+      <ul class="footer-links">
+        <li><a href="#about" data-testid="footer-about">About Us</a></li>
+        <li><a href="#mission" data-testid="footer-mission">Mission &amp; Vision</a></li>
+        <li><a href="#global" data-testid="footer-global">Global Presence</a></li>
+        <li><a href="#contact" data-testid="footer-contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services" data-testid="footer-it">IT Solutions</a></li>
+        <li><a href="#services" data-testid="footer-telecom">Telecom Solutions</a></li>
+        <li><a href="#services" data-testid="footer-media">Media Solutions</a></li>
+        <li><a href="#services" data-testid="footer-connectivity">Connectivity</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Connect</h4>
+      <ul class="footer-links">
+        <li><a href="#contact" data-testid="footer-get-in-touch">Get in Touch</a></li>
+        <li><a href="#whyus" data-testid="footer-why">Why Choose Us</a></li>
+        <li><a href="#services" data-testid="footer-solutions">Our Solutions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 Tech 360 Services (Pvt.) Ltd. All rights reserved.</p>
+    <a href="#hero" data-testid="footer-back-top">Back to top &#8593;</a>
+  </div>
+</footer>
+
+<script>
+  // ── HAMBURGER MENU ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ── SCROLL: nav background ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar.style.background = 'rgba(5,10,20,0.97)';
+    } else {
+      navbar.style.background = 'rgba(5,10,20,0.85)';
+    }
+  });
+
+  // ── ANIMATE ON SCROLL ──
+  const aosElements = document.querySelectorAll('.aos');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  aosElements.forEach(el => observer.observe(el));
+
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 1500;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // ── CONTACT FORM ──
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('success-msg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    const submitBtn = form.querySelector('[data-testid="btn-submit"]');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    setTimeout(() => {
+      form.reset();
+      successMsg.style.display = 'block';
+      submitBtn.textContent = 'Send Message \u2192';
+      submitBtn.disabled = false;
+      setTimeout(() => { successMsg.style.display = 'none'; }, 5000);
+    }, 1200);
+  });
+
+  // ── SMOOTH ACTIVE NAV LINKS ──
+  const sections = document.querySelectorAll('section[id], footer');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  const scrollSpy = () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--blue-light)'
+        : '';
+    });
+  };
+  window.addEventListener('scroll', scrollSpy, { passive: true });
+</script>
+</body>
+</html>
